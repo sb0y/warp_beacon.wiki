@@ -1,0 +1,114 @@
+`accounts.json` is a JSON file that stores service account data, providing the bot administrator with full control.
+
+Highly recommended to use old Instagram accounts.
+
+Let's look at an example.
+
+```JSON
+{
+        "instagram":
+        [
+                {
+                        "login": "ig_account0", // instagram login
+                        "password": "secret", // instagram password
+                        "imap_server": "gmail.com", // imap server address
+                        "imap_login": "you@gmail.com", // imap login, see below
+                        "imap_password": "secret", // imap password, see below
+                        "auth_details":
+                        {
+                                "delay_range": [1, 3], // range between requests to IG, recommended by instagrapi project
+                                "country_code": 7, // country code, should be matched with account origin
+                                "locale": "en_US",
+                                "timezone_offset": 10800, //
+                                "user_agent": "Barcelona 291.0.0.31.111 Android (33/13; 600dpi; 1440x3044; samsung; SM-G998B; p3s; exynos2100; en_US; 493450264)", // device user agent, see below
+                                "device":
+                                {
+                                        "app_version": "291.0.0.31.111",
+                                        "android_version": 33,
+                                        "android_release": "13.0.0",
+                                        "dpi": "600dpi",
+                                        "resolution": "1440x3044",
+                                        "manufacturer": "Samsung",
+                                        "device": "p3s",
+                                        "model": "SM-G998B",
+                                        "cpu": "exynos2100",
+                                        "version_code": "493450264"
+                                }
+                        },
+                        "account_admins": "@BelisariusCawl", // telegram address for the bot to send notifications to
+                        "proxy_id": "ipv6_proxy", // proxy from file proxies.json
+                        "force_ipv6": false // for each download task will be forced IPv6
+                },
+                {
+                        "login": "ig_account1", // second account in case the first one fails
+                        "password": "secret",
+                        "imap_server": "gmail.com",
+                        "imap_login": "you@gmail.com",
+                        "imap_password": "secret",
+                        "auth_details":
+                        {
+                                "delay_range": [1, 3],
+                                "country_code": 7,
+                                "locale": "en_US",
+                                "timezone_offset": 10800,
+                                "user_agent": "Barcelona 291.0.0.31.111 Android (33/13; 600dpi; 1440x3044; samsung; SM-G998B; p3s; exynos2100; en_US; 493450264)",
+                                "device":
+                                {
+                                        "app_version": "291.0.0.31.111",
+                                        "android_version": 33,
+                                        "android_release": "13.0.0",
+                                        "dpi": "600dpi",
+                                        "resolution": "1440x3044",
+                                        "manufacturer": "Samsung",
+                                        "device": "p3s",
+                                        "model": "SM-G998B",
+                                        "cpu": "exynos2100",
+                                        "version_code": "493450264"
+                                }
+                        },
+                        "account_admins": "@BelisariusCawl",
+                        "force_ipv6": true
+                }
+    ],
+    "youtube":
+        [
+                {
+                        "account_admins": "@BelisariusCawl",
+                        "force_ipv6": true
+                },
+                {
+                        "account_admins": "@Lazyteh",
+                        "force_ipv6": false,
+                        "proxy_id": "ipv6_proxy"
+                }
+        ]
+}
+```
+# Why do I need to specify my email credentials?
+Instagram may send a confirmation code to the account email.
+In this case, the bot will try to find the email on the specified IMAP server.
+
+# How do I get my device data from Instagram?
+In Instagram mobile app, go to settings -> Account Center -> Your information and permissions -> Download your information -> Download or transfer information.
+Meta is legally required to provide you with this information (GDPR, CCPA, LGPD, etc.).
+
+
+It is also possible to use [user-agents.net](https://user-agents.net/applications/instagram-app).
+
+# How do I use a proxy?
+You need to edit the `proxies.json` file. Example:
+
+```JSON
+[
+	{
+		"id": "ipv6_proxy",
+		"dsn": "http://proxy_login:proxy_pass@127.0.0.1:3129"
+	}
+]
+```
+
+This example uses [warp_proxy](https://github.com/sb0y/warp_proxy).
+
+Warp_proxy is designed for integration with IPv6 brokers, allowing you to obtain 18 quintillion (≈18.4 × 10¹⁸) addresses from a single broker.
+In combination with the `force_ipv6` option (see above), this enables unlimited address rotation for accounts.
+IPv4 proxy is also possible.
