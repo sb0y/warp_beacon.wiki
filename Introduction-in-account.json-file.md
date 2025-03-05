@@ -107,6 +107,8 @@ You need to edit the `proxies.json` file. Example:
 ]
 ```
 
+And in `accounts.json`, you need to set the `proxy_id` variable to the ID from `proxies.json` (in this case, `ipv6_proxy`).
+
 This example uses [warp_proxy](https://github.com/sb0y/warp_proxy).
 
 Warp_proxy is designed for integration with IPv6 brokers, allowing you to obtain 18 quintillion (≈18.4 × 10¹⁸) addresses from a single broker.
