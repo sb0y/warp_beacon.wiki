@@ -89,7 +89,8 @@ Instagram may send a confirmation code to the account email.
 In this case, the bot will try to find the email on the specified IMAP server.
 
 # How do I get my device data from Instagram?
-In Instagram mobile app, go to settings -> Account Center -> Your information and permissions -> Download your information -> Download or transfer information.
+`app_version`, `device`, `model`, and other fields can be obtained directly from the mobile Instagram application.
+Open your Instagram mobile app, go to settings -> Account Center -> Your information and permissions -> Download your information -> Download or transfer information.
 Meta is legally required to provide you with this information (GDPR, CCPA, LGPD, etc.).
 
 
