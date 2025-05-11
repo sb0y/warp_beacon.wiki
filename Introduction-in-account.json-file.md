@@ -43,8 +43,7 @@ Let's look at an example.
                                 }
                         },
                         "account_admins": "@BelisariusCawl", // telegram address for the bot to send notifications to
-                        "proxy_id": "ipv6_proxy", // proxy from file proxies.json
-                        "force_ipv6": false // for each download task will be forced IPv6
+                        "proxy_id": "ipv6_proxy" // proxy from file proxies.json
                 },
                 {
                         "login": "ig_account1", // second account in case the first one fails
@@ -80,19 +79,16 @@ Let's look at an example.
                                         }
                                 }
                         },
-                        "account_admins": "@BelisariusCawl",
-                        "force_ipv6": true
+                        "account_admins": "@BelisariusCawl"
                 }
     ],
     "youtube":
         [
                 {
-                        "account_admins": "@BelisariusCawl",
-                        "force_ipv6": true
+                        "account_admins": "@BelisariusCawl"
                 },
                 {
                         "account_admins": "@Lazyteh",
-                        "force_ipv6": false,
                         "proxy_id": "ipv6_proxy"
                 }
         ]
@@ -154,8 +150,6 @@ And in `accounts.json`, you need to set the `proxy_id` variable to the ID from `
 This example uses [warp_proxy](https://github.com/sb0y/warp_proxy).
 
 Warp_proxy is designed for integration with IPv6 brokers, allowing you to obtain 18 quintillion (≈18.4 × 10¹⁸) addresses from a single broker.
-In combination with the `force_ipv6` option (see above), this enables unlimited address rotation for accounts.
-IPv4 proxy is also possible.
 
 ## Using IPv6 Proxies with Docker
 If you're using IPv6 proxies, make sure your Docker service is properly configured to support IPv6.
