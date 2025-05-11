@@ -120,7 +120,7 @@ cd <directory_with_docker_compose>
 docker exec -it warp_beacon bash -c 'warp_beacon --uuid'
 ```
 The fields `phone_id`, `uuid`, and `advertising_id` must each contain a unique UUID.
-It is recommended to generate the `device_id` using the warp_beacon CLI command, although it can also be generated automatically as described below.
+It is recommended to generate the values using the `warp_beacon` CLI command, although they can also be generated automatically as described below.
 
 If `device_id` and UUIDs are not specified in the config, they will be generated automatically on each service start.
 However, this means new values will be used every time, which may increase the risk of triggering Instagram’s security mechanisms.
