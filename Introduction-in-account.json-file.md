@@ -32,7 +32,14 @@ Let's look at an example.
                                         "device": "p3s",
                                         "model": "SM-G998B",
                                         "cpu": "exynos2100",
-                                        "version_code": "493450264"
+                                        "version_code": "493450264",
+                                        "uuids":
+                                        {
+                                                "device_id": "your_device_id", // see below
+                                                "phone_id": "random_uuid", // see below
+                                                "uuid": "random_uuid", // see below
+                                                "advertising_id": "random_uuid" // see below
+                                        }
                                 }
                         },
                         "account_admins": "@BelisariusCawl", // telegram address for the bot to send notifications to
@@ -63,7 +70,14 @@ Let's look at an example.
                                         "device": "p3s",
                                         "model": "SM-G998B",
                                         "cpu": "exynos2100",
-                                        "version_code": "493450264"
+                                        "version_code": "493450264",
+                                        "uuids":
+                                        {
+                                                "device_id": "your_device_id", // see below
+                                                "phone_id": "random_uuid", // see below
+                                                "uuid": "random_uuid", // see below
+                                                "advertising_id": "random_uuid" // see below
+                                        }
                                 }
                         },
                         "account_admins": "@BelisariusCawl",
@@ -84,6 +98,30 @@ Let's look at an example.
         ]
 }
 ```
+# How to generate `device_id`, `phone_id` and etc.?
+To generate a `device_id`, use:
+```bash
+warp_beacon --generate-device-id your_ig_login
+```
+
+To generate the remaining UUIDs, use:
+```bash
+warp_beacon --uuid
+```
+
+If you're running inside Docker:
+```bash
+cd <directory_with_docker_compose>
+docker exec -it warp_beacon bash -c 'warp_beacon --generate-device-id your_ig_login'
+```
+and for UUIDs:
+```bash
+cd <directory_with_docker_compose>
+docker exec -it warp_beacon bash -c 'warp_beacon --uuid'
+```
+The fields `phone_id`, `uuid`, and `advertising_id` must each contain a unique UUID.
+The `device_id` field, however, should be generated using the appropriate method described above — either via code or the `warp_beacon` CLI command. 
+
 # Why do I need to specify my email credentials?
 Instagram may send a confirmation code to the account email.
 In this case, the bot will try to find the email on the specified IMAP server.
