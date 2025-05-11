@@ -156,3 +156,37 @@ This example uses [warp_proxy](https://github.com/sb0y/warp_proxy).
 Warp_proxy is designed for integration with IPv6 brokers, allowing you to obtain 18 quintillion (≈18.4 × 10¹⁸) addresses from a single broker.
 In combination with the `force_ipv6` option (see above), this enables unlimited address rotation for accounts.
 IPv4 proxy is also possible.
+
+## Using IPv6 Proxies with Docker
+If you're using IPv6 proxies, make sure your Docker service is properly configured to support IPv6.
+You can generate a Unique Local Address (ULA) prefix using [SimpleDNS's IPv6 Generator](https://www.simpledns.com/private-ipv6) and use it in multiple places in the config.
+
+Edit the Docker daemon configuration file:
+`/etc/docker/daemon.json`
+
+Example configuration:
+
+```json
+{
+  "ipv6": true,
+  "fixed-cidr-v6": "fd35:8b7a:1::/64",
+  "experimental": true,
+  "ip6tables": true,
+  "default-address-pools": [
+    {
+      "base": "fd35:8b7a::/104",
+      "size": 112
+    }
+  ]
+}
+```
+
+After updating the configuration, restart Docker:
+
+```bash
+sudo systemctl restart docker
+```
+Make sure that containers receive IPv6 addresses and that ip6tables does not block outgoing traffic.
+
+### 💡 Tip
+Always keep your ULA prefix private and consistent within your local network. It's not routable on the public internet, making it ideal for Docker containers, proxies, and internal services.
